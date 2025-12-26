@@ -1,0 +1,155 @@
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 60px 20px 100px;
+}
+
+/* HERO */
+.hero {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+}
+
+.label {
+    display: inline-block;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.title {
+    margin-top: 18px;
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-main);
+}
+
+.subtitle {
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-body);
+    max-width: 620px;
+}
+
+.ctaGroup {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.primaryBtn {
+    background: var(--accent-main);
+    color: #ffffff;
+    padding: 14px 26px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+.secondaryBtn {
+    border: 1px solid var(--accent-main);
+    color: var(--accent-main);
+    padding: 14px 26px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+}
+
+/* SECTIONS */
+.section {
+    margin-top: 100px;
+}
+
+.sectionTitle {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.sectionDesc {
+    margin-top: 14px;
+    color: var(--text-body);
+    max-width: 720px;
+    line-height: 1.6;
+}
+
+/* GRID */
+.grid3 {
+    margin-top: 42px;
+    display: grid;
+    gap: 26px;
+}
+
+.card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    border: 1px solid var(--border-soft);
+}
+
+.cardTitle {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.cardText {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+/* PRICE */
+.price {
+    margin: 12px 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* PROCESS */
+.step {
+    font-size: 13px;
+    color: var(--accent-main);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* CTA FINAL */
+.finalCta {
+    margin-top: 120px;
+    background: var(--bg-cta);
+    border-radius: 28px;
+    padding: 60px 40px;
+    text-align: center;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 120px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* RESPONSIVE */
+@media (min-width: 768px) {
+    .hero {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .title {
+        font-size: 52px;
+    }
+
+    .grid3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

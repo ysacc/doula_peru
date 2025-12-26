@@ -1,65 +1,139 @@
-import Image from "next/image";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import SplitSection from "./components/SplitSection";
+import ImageCarousel from "./components/ImageCarousel";
+import EditorialBlock from "./components/EditorialBlock";
+import Packages from "./components/Packages";
+import FAQ from "./components/FAQ";
+import Footer from "./components/Footer";
 
-export default function Home() {
+
+export default function Page() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Navbar />
+
+      <Hero
+        title="You are not alone in this journey"
+        subtitle="Acompañamiento continuo en embarazo, parto y posparto. Presencia serena, información clara y apoyo humano."
+        primaryCta={{ label: "Reservar", href: "#contacto" }}
+        secondaryCta={{ label: "Explorar", href: "#sobre" }}
+        backgroundImage="/hero.PNG"
+      />
+
+      <main>
+        <SplitSection
+          id="sobre"
+          eyebrow="Support"
+          title="Emotional grounding when uncertainty takes hold"
+          body="Una doula escucha sin juicio y sostiene espacio para tus dudas, miedos y expectativas. Aporta claridad cuando todo se siente confuso y presencia cuando más se necesita."
+          bullets={[
+            "Presencia continua durante tu proceso",
+            "Información que puedes entender y aplicar",
+            "Respeto por tu cuerpo y tus decisiones",
+          ]}
+          ctas={[
+            { label: "Descubrir", href: "#servicios", variant: "primary" },
+            { label: "Saber más", href: "#filosofia", variant: "link" },
+          ]}
+          image="/support.PNG"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <SplitSection
+          eyebrow="Pregnancy"
+          title="Preparation begins long before labor"
+          body="Sesiones enfocadas en preparación emocional, planificación del nacimiento y comprensión de lo que viene. Construimos herramientas prácticas y confianza para el camino."
+          ctas={[
+            { label: "Aprender", href: "#recursos", variant: "primary" },
+            { label: "Ver recursos", href: "#recursos", variant: "link" },
+          ]}
+          image="/prenatal.PNG"
+          reverse
+        />
+
+        <section style={{ padding: "64px 0" }}>
+          <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 20px" }}>
+            <h2 style={{ fontSize: 34, fontWeight: 600, marginBottom: 12 }}>
+              Gallery
+            </h2>
+            <p style={{ color: "#555", maxWidth: 760, lineHeight: 1.6 }}>
+              Carrusel editorial de imágenes (scroll horizontal), como el referente.
+            </p>
+          </div>
+
+          <ImageCarousel
+            images={[
+              "/gallery/01.PNG",
+              "/gallery/02.PNG",
+              "/gallery/03.PNG",
+              "/gallery/04.PNG",
+              "/gallery/05.PNG",
+              "/gallery/06.PNG",
+            ]}
+          />
+        </section>
+
+        <EditorialBlock
+          id="filosofia"
+          icon="✺"
+          eyebrow="Philosophy"
+          title="Trust, ethics, and human closeness matter"
+          body="Creemos que las mujeres merecen ser escuchadas, respetadas y acompañadas en momentos transformadores. Nuestro rol no es clínico: es presencia informada y humana."
+          ctas={[
+            { label: "Ver servicios", href: "#servicios", variant: "primary" },
+            { label: "Preguntas", href: "#faq", variant: "link" },
+          ]}
+        />
+
+        <SplitSection
+          id="servicios"
+          eyebrow="Birth"
+          title="Support during birth, with calm and continuity"
+          body="Acompañamiento continuo (según políticas del centro de salud) con técnicas no farmacológicas de confort, contención emocional y soporte a la pareja/familia."
+          bullets={[
+            "Respiración, posiciones y masaje",
+            "Comunicación clara con el entorno",
+            "Contención emocional y enfoque",
+          ]}
+          image="/birth.PNG"
+        />
+
+        <SplitSection
+          eyebrow="Postpartum"
+          title="Care that continues after the birth"
+          body="El posparto es una transición real. Acompañamos con contención emocional, orientación práctica y apoyo para la adaptación en casa."
+          bullets={[
+            "Rutinas de descanso y autocuidado",
+            "Orientación básica en lactancia (no clínica)",
+            "Ajustes en los primeros días",
+          ]}
+          image="/postpartum.PNG"
+          reverse
+        />
+
+        <Packages />
+
+        <section id="faq" style={{ padding: "96px 0" }}>
+          <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 20px" }}>
+            <h2 style={{ fontSize: 38, fontWeight: 600 }}>Questions</h2>
+            <p style={{ marginTop: 10, color: "#555", maxWidth: 760, lineHeight: 1.6 }}>
+              Lo esencial sobre el acompañamiento de doula y cómo complementa la atención médica.
+            </p>
+          </div>
+          <FAQ />
+        </section>
+
+        <section id="contacto" style={{ padding: "96px 0" }}>
+          <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 20px" }}>
+            <h2 style={{ fontSize: 38, fontWeight: 600 }}>Get in touch</h2>
+            <p style={{ marginTop: 10, color: "#555", maxWidth: 760, lineHeight: 1.6 }}>
+              Escríbenos para agendar una consulta inicial. Responderemos con claridad y sin presión.
+            </p>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <Footer />
+    </>
   );
 }
